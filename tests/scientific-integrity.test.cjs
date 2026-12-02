@@ -5,6 +5,13 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 
+test('browser classifier notice identifies JavaScript models as exploratory in English and Portuguese', () => {
+  const html = fs.readFileSync(path.join(root, 'app', 'index.html'), 'utf8');
+  assert.match(html, /Browser models \(JavaScript\): exploratory\./);
+  assert.match(html, /Modelos do navegador \(JavaScript\): explorat\u00f3rios\./);
+  assert.match(html, /do not demonstrate generalization/);
+});
+
 function harness() {
   const elements = new Map();
   const document = { addEventListener() {}, querySelectorAll() { return []; },

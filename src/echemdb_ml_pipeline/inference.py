@@ -10,7 +10,8 @@ from .schema import CurveRecord
 def extract_uploaded_curves(rows: list[dict], defaults: dict | None = None) -> list[dict]:
     if not isinstance(rows, list) or not rows or not all(isinstance(row, dict) for row in rows):
         raise ValueError("CSV vazio")
-    defaults = defaults or {}
+    if defaults is None:
+        defaults = {}
     if not isinstance(defaults, dict):
         raise ValueError("Metadados devem ser um objeto")
     frame = pd.DataFrame(rows)

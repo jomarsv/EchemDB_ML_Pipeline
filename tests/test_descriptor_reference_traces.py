@@ -89,6 +89,14 @@ class AnalyticalDescriptorReferenceTests(unittest.TestCase):
         self.assertLessEqual(float(np.ptp(widths)), 0.08)
         self.assertLessEqual(float(np.max(np.abs(positions - 0.23))), 0.04)
 
+    def test_second_derivative_spread_is_zero_when_no_second_differences_exist(self):
+        # Alternating scan direction makes every branch a single interval.
+        potential = np.array([0.0, 1.0] * 10)
+        signal = np.linspace(-1.0, 1.0, len(potential))
+        row = extract("short-branches", potential, signal)
+        self.assertTrue(np.isnan(row["derivada2_media"]))
+        self.assertEqual(row["derivada2_desvio"], 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()

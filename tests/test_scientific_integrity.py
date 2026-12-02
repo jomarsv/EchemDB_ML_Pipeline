@@ -146,6 +146,25 @@ class ScientificIntegrity(unittest.TestCase):
                 post(bad_units)
             self.assertEqual(error.exception.code, 400)
             self.assertIn("current_density", json.load(error.exception)["error"])
+            bad_defaults = upload_payload()
+            bad_defaults["defaults"] = []
+            with self.assertRaises(HTTPError) as error:
+                post(bad_defaults)
+            self.assertEqual(error.exception.code, 400)
+
+            impact = ROOT / "examples" / "impact"
+            impact_rows = pd.read_csv(impact / "unit_error_curve.csv").to_dict(orient="records")
+            impact_metadata = json.loads((impact / "unit_error_metadata.json").read_text(encoding="utf-8"))
+            with self.assertRaises(HTTPError) as error:
+                post({"rows": impact_rows, "defaults": impact_metadata["incorrect_defaults"]})
+            self.assertEqual(error.exception.code, 400)
+            self.assertIn("current_density", json.load(error.exception)["error"])
+            with post({"rows": impact_rows, "defaults": impact_metadata["corrected_defaults"]}) as response:
+                result = json.load(response)["rows"][0]
+                self.assertEqual(result["numero_pontos"], 21)
+                self.assertEqual(result["unidade_sinal_usada"], "A/m2")
+                self.assertEqual(result["j_min"], 0.6)
+                self.assertEqual(result["j_max"], 3.8)
         finally:
             server.shutdown()
             server.server_close()
