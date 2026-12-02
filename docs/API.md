@@ -2,6 +2,10 @@
 
 The local server exposes `POST /api/features` to extract curve descriptors using the same Python implementation as the batch pipeline. Start it with `echemdb-web --port 8765`; it binds to `127.0.0.1` and is intended for local research use, not public deployment.
 
+## Deployment scope and limitations
+
+The server uses Python's basic HTTP server and serves the browser assets and feature endpoint to a trusted, single-user session on the same computer. It has no TLS, user authentication, authorization, rate limiting, or production-grade operational controls. The 20 MB request-body limit and `Origin`/`Host` comparison are input and browser-origin safeguards, not access control or authentication. Because the listener is bound to loopback, it is not intended to be reached from other computers. Do not expose it on a public or institutional network or use it as a multi-user service without a separate security and operational redesign.
+
 ## Request
 
 Send a UTF-8 JSON object with a non-empty `rows` array. Each array element is one point. `E` and one signal column are required; the signal column is `j` for current density or `I` for current. If both `j` and `I` are present, `j` is used. Each curve must have at least 20 valid numeric points, at least two distinct potential values, and a nonzero signal. Nonnumeric or missing `E`/signal point values are dropped before these checks.
@@ -21,7 +25,7 @@ Send a UTF-8 JSON object with a non-empty `rows` array. Each array element is on
 }
 ```
 
-The example is abbreviated and needs at least 20 valid points per curve to execute successfully. `rows` is required. `defaults` is optional and must be an object when supplied. Rows are grouped by `id_entrada`; use a distinct ID for each curve. If IDs are omitted, every row is assigned to the same curve, `nova_curva`. Metadata may be placed on each row or supplied through `defaults`; non-empty values for a metadata field must agree within a curve.
+The example is abbreviated and needs at least 20 valid points per curve to execute successfully. `rows` is required. `defaults` is optional and must be an object or `null` when supplied. Rows are grouped by `id_entrada`; use a distinct ID for each curve. If IDs are omitted, every row is assigned to the same curve, `nova_curva`. Metadata may be placed on each row or supplied through `defaults`; defaults supply a value only when no non-empty row value exists. Non-empty row values for the same metadata field must agree within a curve.
 
 Recognized metadata keys are `id_entrada`, `referencia`, `doi`, `material_eletrodo`, `eletrolito`, `tipo_sinal`, `unidade_potencial_usada`, `unidade_sinal_usada`, and `grupo_origem`. The `tipo_sinal` must be `current` or `current_density`; it has no valid inference default. Potential and signal units are required and are never guessed.
 

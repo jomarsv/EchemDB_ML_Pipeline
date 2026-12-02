@@ -1,6 +1,6 @@
 # EchemDB ML Pipeline
 
-- **Version:** 0.1.2
+- **Version:** 0.1.3
 - **License:** MIT ([LICENSE](LICENSE))
 - **Python:** 3.10 or later
 - **Platforms:** Linux, macOS, and Windows
@@ -34,7 +34,7 @@ python -m pip install --upgrade pip
 python -m pip install -e ".[test]"
 ```
 
-The project is also configured for standard wheel/sdist builds with setuptools. The `echemdb-ml-pipeline` and `echemdb-web` commands are installed by this package.
+For a standard (non-editable) installation from a source checkout, run `python -m pip install .` instead. The project builds a wheel with setuptools; install a locally built wheel with `python -m pip install dist/<wheel-filename>.whl`. The `echemdb-ml-pipeline` and `echemdb-web` commands are installed by the package.
 
 ## Run the pipeline
 
@@ -75,14 +75,14 @@ python -m pytest -q
 node --test tests/scientific-integrity.test.cjs
 ```
 
-GitHub Actions runs both suites on Linux, macOS, and Windows with Python 3.10 and 3.12. Tests that require generated local pilot outputs are skipped when those optional artifacts are absent.
+GitHub Actions runs both suites on Linux, macOS, and Windows with Python 3.10 and 3.12, and checks that both installed command-line entry points start. Tests that require generated local pilot outputs are skipped when those optional artifacts are absent.
 
 ## Reproducibility and scope
 
-The DOI-grouped Ag/Au case study is a small exploratory pilot, not a confirmatory estimate of performance on new materials or publications. It uses a separately documented environment and source-grouped nested validation. Its inputs, manifests, fold assignments, model selections, and predictions are archived in Supplementary Material S1 v3 at <https://doi.org/10.5281/zenodo.24438074>. The software release and source tag are cited below; check the manuscript's reproduction table for exact commands and dependencies.
+The DOI-grouped Ag/Au case study is a small exploratory pilot, not a confirmatory estimate of performance on new materials or publications. It uses a separately documented environment and source-grouped nested validation. Its inputs, manifests, fold assignments, model selections, and predictions are archived in Supplementary Material S1 v4 at <https://doi.org/10.5281/zenodo.24440817>. The software release and source tag are cited below; check the manuscript's reproduction table for exact commands and dependencies.
 
 The descriptor contract is versioned as `echemdb-features-v2`. Descriptor definitions, units, missing-value rules, and synthetic peak-sensitivity tests are described in the manuscript and `tests/test_descriptor_reference_traces.py`.
 
 ## Citation
 
-Jomar Sales Vasconcelos, Nazaré do Socorro L. S. Vasconcelos, Arthur Aprígio de Melo, and Antonio Marcus N. Lima. *EchemDB ML Pipeline: A reproducible workflow for cyclic voltammetry data curation and machine-learning analysis*, version 0.1.2, Zenodo (2026). The version-specific DOI will be added after the Zenodo archive is published. Concept DOI: <https://doi.org/10.5281/zenodo.23264071>.
+Jomar Sales Vasconcelos, Nazaré do Socorro L. S. Vasconcelos, Arthur Aprígio de Melo, and Antonio Marcus N. Lima. *EchemDB ML Pipeline: A reproducible workflow for cyclic voltammetry data curation and machine-learning analysis*. The versioned software record is available through the [Zenodo concept DOI](https://doi.org/10.5281/zenodo.23264071); cite the DOI assigned to the exact release used.
