@@ -1,6 +1,6 @@
 # EchemDB ML Pipeline
 
-- **Version:** 0.1.3
+- **Version:** 0.1.4
 - **License:** MIT ([LICENSE](LICENSE))
 - **Python:** 3.10 or later
 - **Platforms:** Linux, macOS, and Windows
@@ -8,6 +8,13 @@
 EchemDB ML Pipeline imports cyclic-voltammetry records from CSV, JSON, or EchemDB-style data packages; checks declared units and signal modality; computes versioned descriptors; and supports interactive review and exploratory analysis. It includes a Python command-line pipeline, a local browser application, a feature-extraction API, and a separate source-grouped nested-validation workflow.
 
 The software does not download or invent input data. Users provide local files or an exported EchemDB data package. Current and current density remain distinct, potential references are not silently harmonized, and unknown units are rejected rather than guessed. Browser classifiers are exploratory and do not establish generalization; see the limitations and validation notes below.
+
+## Computational experiments
+
+Version 0.1.4 adds the four experimental workflows and cohort checks without
+changing the descriptor extractor or classifiers. See [Experiments](docs/experiments.md)
+for inputs, commands and limits. The data and reference outputs are distributed
+separately in Supplementary Material S1 v6, not in the Python wheel.
 
 ## Install
 
